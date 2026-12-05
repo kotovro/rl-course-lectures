@@ -103,6 +103,13 @@ def main() -> None:
         v_th = Phi @ coef
         approx = float(np.sqrt(np.mean((v_th - v_star) ** 2)) / scale)
 
+        # невязка Беллмана в sup-норме: считается без знания V*
+        TV = (R + gamma * (P @ v_th)).max(axis=0)
+        scale_sup = float(np.max(np.abs(v_star)))
+        res = float(np.max(np.abs(TV - v_th)) / scale_sup)
+        bound = res / (1 - gamma)          # ||V - V*||_inf <= res / (1-gamma)
+        err_sup = float(np.max(np.abs(v_th - v_star)) / scale_sup)
+
         # что даёт жадная по V_θ политика (сами значения могут быть плохими)
         q = R + gamma * (P @ v_th)
         policy = q.argmax(axis=0)
@@ -125,14 +132,16 @@ def main() -> None:
             if delta < 1e-12:
                 break
         pvi = float(np.sqrt(np.mean((V - v_star) ** 2)) / scale)
-        print(f"{k:2d} {d:4d} {approx:12.4f} {pol:14.4f} {pvi:15.4f} {it:9d}")
+        print(f"{k:2d} {d:4d} {approx:9.4f} {err_sup:9.4f} {res:9.4f} "
+              f"{bound:9.4f} {pol:8.4f} {pvi:8.4f} {it:6d}")
 
-        rows.append((k, d, approx, pol, pvi, it))
+        rows.append((k, d, approx, pol, pvi, res, bound, err_sup, it))
 
     OUT.mkdir(parents=True, exist_ok=True)
-    lines = ["k d approx policy pvi iters"]
-    for k, d, a, pol, p, it in rows:
-        lines.append(f"{k} {d} {a:.6f} {pol:.6f} {p:.6f} {it}")
+    lines = ["k d approx policy pvi residual bound err_sup iters"]
+    for k, d, a, pol, p, res, bound, es, it in rows:
+        lines.append(f"{k} {d} {a:.6f} {pol:.6f} {p:.6f} {res:.6f} "
+                     f"{bound:.6f} {es:.6f} {it}")
     (OUT / "approx_bench.dat").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("записано", OUT / "approx_bench.dat")
 
