@@ -458,11 +458,7 @@ $100$.
   xlabel={$k$~--- на сколько шагов вперёд}, ylabel={вес $\gamma^k$},
   xmin=0, xmax=150, ymin=0, ymax=1.06,
   domain=0:150, samples=151, no markers,
-  grid=major, grid style={black!8},
-  tick label style={font=\footnotesize}, label style={font=\small},
-  legend pos=north east, legend cell align=left,
-  legend style={font=\footnotesize, draw=black!25, fill=white, fill opacity=0.9,
-    text opacity=1}]
+  rlaxis, rllegboxbig, legend pos=north east]
   \addplot[rlblue, thick] {0.5^x};
   \addlegendentry{$\gamma=0{,}5$: $1/(1-\gamma)=2$}
   \addplot[rlgray, thick] {0.9^x};
@@ -836,11 +832,7 @@ $0<d\le\min_{a:\Delta_a>0}\Delta_a$ и $c>5$, то вероятность выб
   xlabel={шаг $t$}, ylabel={$\Reg_t$},
   xmin=0, xmax=10000, ymin=0, ymax=1400,
   scaled x ticks=false, xtick={0,2000,4000,6000,8000,10000},
-  grid=major, grid style={black!8},
-  tick label style={font=\footnotesize}, label style={font=\small},
-  legend pos=north west, legend cell align=left,
-  legend style={font=\footnotesize, draw=black!25, fill=white, fill opacity=0.9,
-    text opacity=1}]
+  rlaxis, rllegboxbig, legend pos=north west]
   \addplot[rlred, thick]  table[x=T, y=greedy] {figures/data/regret.dat};
   \addlegendentry{жадная}
   \addplot[rlgreen!75!black, thick] table[x=T, y=eps005] {figures/data/regret.dat};
@@ -1239,12 +1231,7 @@ $\ln T$ зависит от зазоров. Теорема~\ref{thm:minimax} г�
     xlabel={$\ln T$}, ylabel={$\Reg_T$},
     title={\footnotesize с нижней границей},
     xmin=0, xmax=12.6, ymin=0, ymax=260,
-    grid=major, grid style={black!8},
-    tick label style={font=\footnotesize}, label style={font=\small},
-    title style={font=\footnotesize},
-    legend pos=north west, legend cell align=left,
-    legend style={font=\scriptsize, draw=black!25, fill=white,
-      fill opacity=0.9, text opacity=1}]
+    rlaxis, rllegbox, legend pos=north west]
     \addplot[rlblue, thick] table[x=lnT, y=regret] {figures/data/lowerbound.dat};
     \addlegendentry{UCB1}
     \addplot[rlred, dashed, thick] table[x=lnT, y=lr] {figures/data/lowerbound.dat};
@@ -1256,11 +1243,7 @@ $\ln T$ зависит от зазоров. Теорема~\ref{thm:minimax} г�
     xlabel={$\ln T$},
     title={\footnotesize с оценкой теоремы},
     xmin=0, xmax=12.6, ymin=0, ymax=1080,
-    grid=major, grid style={black!8},
-    tick label style={font=\footnotesize}, label style={font=\small},
-    legend pos=north west, legend cell align=left,
-    legend style={font=\scriptsize, draw=black!25, fill=white,
-      fill opacity=0.9, text opacity=1}]
+    rlaxis, rllegbox, legend pos=north west]
     \addplot[rlblue, thick] table[x=lnT, y=regret] {figures/data/lowerbound.dat};
     \addlegendentry{UCB1}
     \addplot[rlgreen!80!black, dashed, thick]
@@ -1419,68 +1402,18 @@ $4$), зато алгоритм не знает горизонта $T$. Плат
 
 % =====================================================================
 \begin{thebibliography}{ACFS02}
-% =====================================================================
-\bibitem[ACF02]{ACF02}
-P.~Auer, N.~Cesa-Bianchi, P.~Fischer.
-Finite-time analysis of the multiarmed bandit problem.
-\emph{Machine Learning}, 47(2--3):235--256, 2002.
-
-\bibitem[ACFS02]{ACFS02}
-P.~Auer, N.~Cesa-Bianchi, Y.~Freund, R.~E.~Schapire.
-The nonstochastic multiarmed bandit problem.
-\emph{SIAM Journal on Computing}, 32(1):48--77, 2002.
-
-\bibitem[Deg22]{Deg22}
-J.~Degrave et al.
-Magnetic control of tokamak plasmas through deep reinforcement learning.
-\emph{Nature}, 602:414--419, 2022.
-
-\bibitem[GC11]{GC11}
-A.~Garivier, O.~Capp\'e.
-The KL-UCB algorithm for bounded stochastic bandits and beyond.
-In \emph{Proc.\ COLT}, 2011.
-
-\bibitem[Hoe63]{Hoe63}
-W.~Hoeffding.
-Probability inequalities for sums of bounded random variables.
-\emph{Journal of the American Statistical Association}, 58(301):13--30, 1963.
-
-\bibitem[Kau23]{Kau23}
-E.~Kaufmann et al.
-Champion-level drone racing using deep reinforcement learning.
-\emph{Nature}, 620:982--987, 2023.
-
-\bibitem[LR85]{LR85}
-T.~L.~Lai, H.~Robbins.
-Asymptotically efficient adaptive allocation rules.
-\emph{Advances in Applied Mathematics}, 6(1):4--22, 1985.
-
-\bibitem[LS20]{LS20}
-T.~Lattimore, Cs.~Szepesv\'ari.
-\emph{Bandit Algorithms}.
-Cambridge University Press, 2020.
-
-\bibitem[Rob52]{Rob52}
-H.~Robbins.
-Some aspects of the sequential design of experiments.
-\emph{Bulletin of the American Mathematical Society}, 58(5):527--535, 1952.
-
-\bibitem[SB18]{SB18}
-R.~S.~Sutton, A.~G.~Barto.
-\emph{Reinforcement Learning: An Introduction}. 2nd ed.
-MIT Press, 2018.
-\url{http://incompleteideas.net/book/the-book-2nd.html}
-
-\bibitem[Tho33]{Tho33}
-W.~R.~Thompson.
-On the likelihood that one unknown probability exceeds another in view
-of the evidence of two samples.
-\emph{Biometrika}, 25(3--4):285--294, 1933.
-
-\bibitem[Wur22]{Wur22}
-P.~R.~Wurman et al.
-Outracing champion Gran Turismo drivers with deep reinforcement learning.
-\emph{Nature}, 602:223--228, 2022.
+\rlbib{ACF02}
+\rlbib{ACFS02}
+\rlbib{Deg22}
+\rlbib{GC11}
+\rlbib{Hoe63}
+\rlbib{Kau23}
+\rlbib{LR85}
+\rlbib{LS20}
+\rlbib{Rob52}
+\rlbib{SB18}
+\rlbib{Tho33}
+\rlbib{Wur22}
 \end{thebibliography}
 
 \end{document}

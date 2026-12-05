@@ -1,0 +1,97 @@
+% =====================================================================
+%  Шаблон лекции. Скопируйте в lectureNN.tex и заполните.
+%
+%  Чего здесь НЕТ и почему: всё общее живёт в rlcourse.sty
+%  (окружения definition/theorem/remark/example/algo, \colloq, \optmark,
+%  teacher-рамка, титульный блок \lecturetitle, цвета, стили осей
+%  rlaxis/rllegbox, макрос \rlbib) и в rlcourse-bib.tex (записи
+%  библиографии). Повторять их в лекции не нужно.
+%
+%  Быстрый справочник:
+%    \lecturetitle{номер}{название}{подзаголовок}
+%    \begin{definition}[подпись {\cite[...]{KEY}}] ... \end{definition}
+%    \begin{theorem} / lemma / proposition / corollary / example
+%    \begin{remark} / algo / proof
+%    \colloq   — метка «К коллоквиуму» в начале тела утверждения
+%    \optmark  — звёздочка необязательного материала
+%    \begin{teacher} ... \end{teacher} — только в версии преподавателя
+%    \begin{axis}[rlaxis, rllegbox, ...] — общий вид графиков
+%    \rlbib{KEY} — запись библиографии из rlcourse-bib.tex
+%  Студенческая версия: файл lectureNN-student.tex с \def\rlstudent
+%  и \input{lectureNN} (см. lecture-template-student.tex).
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage{rlcourse}
+
+\begin{document}
+
+\lecturetitle{N}{Название лекции}{Подзаголовок}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+% ---------------------------------------------------------------------
+\section*{О чём эта лекция}
+\addcontentsline{toc}{section}{О чём эта лекция}
+
+Здесь 2--4 абзаца: что уже было в предыдущих лекциях, зачем эта, что
+будет дальше.
+
+% \section*{Обозначения}   % при необходимости: таблица новых обозначений
+% \addcontentsline{toc}{section}{Обозначения}
+
+% =====================================================================
+\section{Первый раздел}
+% =====================================================================
+
+\begin{definition}[Название {\cite[\S\,3.1]{SB18}}]
+\label{def:example}
+Текст определения.
+\end{definition}
+
+\begin{remark}[Необязательное пояснение]
+\leavevmode            % нужен, если тело начинается со списка
+\begin{itemize}
+  \item ...
+\end{itemize}
+\end{remark}
+
+\begin{teacher}
+\begin{itemize}
+  \item Что выписать на доску, какие вопросы задать аудитории.
+\end{itemize}
+\end{teacher}
+
+% =====================================================================
+\section{Итоги и что дальше}
+% =====================================================================
+
+\begin{itemize}
+  \item Главное, что должно остаться.
+\end{itemize}
+
+\paragraph{Связь с курсом.}
+Лекция~N+1: ...
+
+\paragraph{За рамками лекции\optmark.}
+...
+
+\section*{Вопросы для самопроверки}
+\addcontentsline{toc}{section}{Вопросы для самопроверки}
+
+\begin{enumerate}
+  \item ...
+\end{enumerate}
+
+\appendix
+\section{Доказательство\optmark}
+\label{app:example}
+
+...
+
+% =====================================================================
+\begin{thebibliography}{SB18}
+\rlbib{SB18}
+\end{thebibliography}
+
+\end{document}
