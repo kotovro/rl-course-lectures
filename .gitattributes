@@ -1,0 +1,7 @@
+# Текстовые исходники — LF, чтобы правки на разных платформах не давали шум в диффах
+* text=auto
+*.tex text eol=lf
+*.sty text eol=lf
+*.md text eol=lf
+*.dat text eol=lf
+*.py text eol=lf

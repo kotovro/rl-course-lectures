@@ -1,0 +1,148 @@
+% =====================================================================
+%  rlcourse.sty — общий стиль конспектов курса
+%  «Обучение с подкреплением» (лекции и методички к практикам)
+%
+%  Компиляция: pdfLaTeX (MiKTeX + TeXworks: профиль «pdfLaTeX»).
+%  Недостающие пакеты MiKTeX доустановит сам при первой компиляции.
+%
+%  Две версии из одного исходника:
+%    * версия для преподавателя — по умолчанию;
+%    * версия для студентов — если ДО \documentclass определён
+%      макрос \rlstudent (так сделано в файлах *-student.tex).
+%
+%  Что предоставляет стиль:
+%    окружения   definition, theorem, lemma, proposition, corollary,
+%                remark, example, algo, proof — общая нумерация «N.k»,
+%                где N — номер лекции (задаётся \setlecture{N});
+%    teacher     пометки для преподавателя (видны только в его версии);
+%    \colloq     метка «К коллоквиуму» у утверждения;
+%    \optmark    звёздочка у необязательного материала;
+%    \figplaceholder{метка}{подпись}{что нарисовать} — заглушка рисунка;
+%    \lecturetitle{номер}{название}{подзаголовок} — титульный блок.
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{rlcourse}[2026/10/13 RL course notes style]
+
+% ---------- Режим: преподаватель / студент ----------------------------
+\newif\ifteacher
+\ifdefined\rlstudent \teacherfalse \else \teachertrue \fi
+
+% ---------- Кодировки, язык, шрифты -----------------------------------
+\RequirePackage{cmap}                  % копирование кириллицы из PDF
+\RequirePackage[T2A]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[english,russian]{babel}
+\RequirePackage{microtype}
+
+% ---------- Поля и оформление страницы --------------------------------
+\RequirePackage[a4paper,top=2.2cm,bottom=2.4cm,left=2.5cm,right=2.5cm]{geometry}
+\RequirePackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+
+% ---------- Математика ------------------------------------------------
+\RequirePackage{amsmath,amssymb,amsthm,mathtools}
+
+% ---------- Цвета, рамки ----------------------------------------------
+\RequirePackage[dvipsnames]{xcolor}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\RequirePackage{comment}
+
+\definecolor{rlteacher}{RGB}{176,92,0}     % пометки преподавателя
+\definecolor{rlcolloq}{RGB}{0,95,135}      % метка «К коллоквиуму»
+\definecolor{rlfig}{RGB}{120,120,120}      % заглушки рисунков
+\definecolor{rllink}{RGB}{0,70,140}
+
+% ---------- Ссылки ----------------------------------------------------
+\RequirePackage[unicode,colorlinks=true,linkcolor=rllink,citecolor=rllink,
+  urlcolor=rllink,bookmarksnumbered=true]{hyperref}
+
+% ---------- Номер лекции и нумерация ----------------------------------
+\newcommand{\rl@lecnum}{0}
+\newcommand{\setlecture}[1]{\renewcommand{\rl@lecnum}{#1}}
+\newcounter{rlthm}
+\renewcommand{\therlthm}{\rl@lecnum.\arabic{rlthm}}
+\renewcommand{\theequation}{\rl@lecnum.\arabic{equation}}
+\renewcommand{\thefigure}{\rl@lecnum.\arabic{figure}}
+
+% ---------- Теоремы ---------------------------------------------------
+% Утверждения — курсивом; определения, замечания, примеры — прямым.
+\theoremstyle{plain}
+\newtheorem{theorem}[rlthm]{Теорема}
+\newtheorem{lemma}[rlthm]{Лемма}
+\newtheorem{proposition}[rlthm]{Утверждение}
+\newtheorem{corollary}[rlthm]{Следствие}
+\theoremstyle{definition}
+\newtheorem{definition}[rlthm]{Определение}
+\newtheorem{algo}[rlthm]{Алгоритм}
+\newtheorem{example}[rlthm]{Пример}
+\theoremstyle{remark}
+\newtheorem{remark}[rlthm]{Замечание}
+
+% ---------- Метки ------------------------------------------------------
+% Необязательный материал: \section{Название\optmark}
+\newcommand{\optmark}{\texorpdfstring{\nobreak\,$^{\star}$}{ *}}
+% Утверждение, которое спрашивают на коллоквиуме: ставится в начале тела
+\newcommand{\colloq}{%
+  \tcbox[on line,boxsep=0pt,left=3pt,right=3pt,top=1.5pt,bottom=1.5pt,
+    colback=rlcolloq!10,colframe=rlcolloq,boxrule=0.5pt,arc=2pt]%
+    {\footnotesize\sffamily\upshape\color{rlcolloq}К коллоквиуму}\ }
+
+% ---------- Пометки для преподавателя -----------------------------------
+% В исходнике \begin{teacher} и \end{teacher} пишутся с начала строки,
+% каждая на отдельной строке (требование пакета comment).
+\ifteacher
+  \newtcolorbox{teacher}{breakable,enhanced,colback=rlteacher!6,
+    colframe=rlteacher,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,
+    top=4pt,bottom=4pt,fonttitle=\sffamily\small\bfseries,
+    coltitle=white,colbacktitle=rlteacher,title={Преподавателю},
+    fontupper=\small}
+\else
+  \excludecomment{teacher}
+\fi
+
+% ---------- Заглушки рисунков -----------------------------------------
+% \figplaceholder{метка}{подпись}{что нарисовать}
+% На рисунок ссылаться так: \ref{fig:метка}
+\newcommand{\figplaceholder}[3]{%
+  \begin{figure}[htbp]
+    \centering
+    \begin{tcolorbox}[enhanced,width=0.92\linewidth,colback=white,
+      frame hidden,borderline={0.6pt}{0pt}{rlfig,dashed},
+      left=8pt,right=8pt,top=6pt,bottom=6pt]
+      \small\color{rlfig}\textsf{\textbf{Рисунок-заглушка.}} #3
+    \end{tcolorbox}
+    \caption{#2}\label{fig:#1}
+  \end{figure}}
+
+% ---------- Титульный блок --------------------------------------------
+\newcommand{\rlversion}{\ifteacher Версия для преподавателя\else Конспект для студентов\fi}
+\newcommand{\lecturetitle}[3]{%
+  \setlecture{#1}%
+  \begin{center}
+    {\small\sffamily Обучение с подкреплением\quad·\quad Лекция~#1}\\[6pt]
+    {\LARGE\bfseries #2\par}\vspace{4pt}
+    {\large #3\par}\vspace{6pt}
+    {\small\sffamily\color{gray}\rlversion\quad·\quad черновик от \today}
+  \end{center}
+  \hypersetup{pdftitle={Лекция #1. #2}}}
+
+% ---------- Обозначения -----------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\Pr}{\mathbb{P}}
+\newcommand{\ind}[1]{\mathbf{1}\{#1\}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\Reg}{\mathrm{Reg}}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\kl}{\mathrm{kl}}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+\endinput

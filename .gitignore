@@ -1,0 +1,21 @@
+# PDF собирается локально и в репозиторий не кладётся
+*.pdf
+
+# Мусор сборки pdfLaTeX
+*.aux
+*.log
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.nav
+*.snm
+*.vrb
+
+# Служебное Windows/macOS
+Thumbs.db
+desktop.ini
+.DS_Store
