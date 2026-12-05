@@ -113,6 +113,102 @@ def main() -> None:
           f"оценки UCB1 8/Δ = {8.0 / delta:.1f}")
     print(f"  эмпирический regret UCB1 при T={T2}: {regret2[-1]:.1f}")
 
+    # --- Лекция 3: сходимость планирования на сетке 6x6 со скольжением ------
+    planning()
+
+
+def gridworld(n: int = 6, gamma: float = 0.95, slip: float = 0.1):
+    """Сетка n×n: выход в правом нижнем углу, награда -1 за шаг.
+
+    С вероятностью 1-slip агент идёт в выбранную сторону, иначе (поровну)
+    в одну из двух перпендикулярных: так ценность перестаёт быть просто
+    минус расстоянием, и итерация по ценности сходится геометрически.
+    """
+    idx = lambda r, c: r * n + c
+    terminal = {idx(n - 1, n - 1)}
+
+    def move(s: int, a: int) -> int:
+        r, c = divmod(s, n)
+        dr, dc = [(-1, 0), (1, 0), (0, -1), (0, 1)][a]
+        return idx(min(max(r + dr, 0), n - 1), min(max(c + dc, 0), n - 1))
+
+    S, A = n * n, 4
+    P = np.zeros((A, S, S))
+    R = np.zeros((A, S))
+    for a in range(A):
+        for s in range(S):
+            if s in terminal:
+                P[a, s, s] = 1.0
+            else:
+                P[a, s, move(s, a)] += 1.0 - slip
+                P[a, s, move(s, (a + 2) % 4)] += slip / 2
+                P[a, s, move(s, (a + 3) % 4)] += slip / 2
+                R[a, s] = -1.0
+    return P, R, gamma
+
+
+def planning():
+    """Данные для рисунка «сходимость итерации по ценности и по политике»."""
+    P, R, gamma = gridworld()
+    S = R.shape[1]
+
+    def bellman(V: np.ndarray) -> np.ndarray:
+        return (R + gamma * (P @ V)).max(axis=0)
+
+    # V* — итерацией по ценности до машинной точности
+    V = np.zeros(S)
+    for _ in range(5000):
+        V_new = bellman(V)
+        if np.max(np.abs(V_new - V)) < 1e-15:
+            V = V_new
+            break
+        V = V_new
+    v_star = V
+
+    # итерация по ценности: ошибка на каждой итерации
+    V = np.zeros(S)
+    err, bound = [], []
+    e0 = float(np.max(np.abs(v_star)))     # ||V_0 - V*|| при V_0 = 0
+    for k in range(120):
+        V_new = bellman(V)
+        cur = np.max(np.abs(V_new - v_star))
+        err.append(max(float(cur), 1e-16))  # log-шкала не терпит нуля
+        bound.append(e0 * gamma ** (k + 1))
+        V = V_new
+    write(OUT / "planning.dat", "k vi_err vi_bound",
+          [np.arange(1, 121).astype(float), np.array(err), np.array(bound)])
+
+    # итерация по политике: точная оценка на каждой итерации
+    def evaluate(policy: np.ndarray) -> np.ndarray:
+        Pm = np.zeros((S, S))
+        rm = np.zeros(S)
+        for s in range(S):
+            a = policy[s]
+            Pm[s] = P[a, s]
+            rm[s] = R[a, s]
+        return np.linalg.solve(np.eye(S) - gamma * Pm, rm)
+
+    policy = np.zeros(S, dtype=int)          # старт: «всегда вверх»
+    rows = []
+    for it in range(50):
+        v = evaluate(policy)
+        q = R + gamma * (P @ v)
+        new = q.argmax(axis=0)
+        changed = int((new != policy).sum())
+        rows.append((it, float(np.max(np.abs(v - v_star))), changed))
+        if changed == 0:
+            break
+        policy = new
+
+    write(OUT / "policy_iter.dat", "iter pi_err changed",
+          [np.array([r[0] for r in rows], dtype=float),
+           np.array([r[1] for r in rows]),
+           np.array([r[2] for r in rows], dtype=float)])
+
+    print(f"  V*: max|V*|={np.abs(v_star).max():.2f}; "
+          f"VI: {len(err)} итераций до {err[-1]:.1e}")
+    print("  PI: " + ", ".join(f"{c}" for _, _, c in rows) + " изменённых действий")
+
 
 if __name__ == "__main__":
     main()
