@@ -1,0 +1,7 @@
+setting method backups passes msec
+dense VI 4320 30 0.3
+dense GS 3024 21 2.8
+dense PI 720 5 0.4
+sparse VI 4608 32 0.2
+sparse GS 3312 23 4.2
+sparse PI 1008 7 0.6
