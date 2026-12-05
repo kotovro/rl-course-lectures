@@ -29,6 +29,9 @@
 
 % ---------- Кодировки, язык, шрифты -----------------------------------
 \RequirePackage{cmap}                  % копирование кириллицы из PDF
+% type1ec подключает кириллические Type1-шрифты cm-super вместо
+% растровых METAFONT-ов; по документации пакета его грузят до fontenc.
+\RequirePackage{type1ec}
 \RequirePackage[T2A]{fontenc}
 \RequirePackage[utf8]{inputenc}
 \RequirePackage[english,russian]{babel}
@@ -55,9 +58,23 @@
 \definecolor{rlfig}{RGB}{120,120,120}      % заглушки рисунков
 \definecolor{rllink}{RGB}{0,70,140}
 
+% Палитра рисунков: приглушённые цвета, различимые и в ч/б печати
+\definecolor{rlblue}{RGB}{45,85,140}
+\definecolor{rlorange}{RGB}{190,110,40}
+\definecolor{rlgreen}{RGB}{45,120,85}
+\definecolor{rlred}{RGB}{170,60,55}
+\definecolor{rlgray}{RGB}{95,95,95}
+
 % ---------- Ссылки ----------------------------------------------------
 \RequirePackage[unicode,colorlinks=true,linkcolor=rllink,citecolor=rllink,
   urlcolor=rllink,bookmarksnumbered=true]{hyperref}
+
+% ---------- Графика ---------------------------------------------------
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,
+  patterns,shapes.geometric}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
 
 % ---------- Номер лекции и нумерация ----------------------------------
 \newcommand{\rl@lecnum}{0}

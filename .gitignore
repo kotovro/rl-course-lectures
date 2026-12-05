@@ -19,3 +19,6 @@
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Локальный лог сборки
+build.txt
